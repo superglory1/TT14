@@ -1,0 +1,50 @@
+name: Build TSC.apk
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Locate Gradle project and Build Debug APK
+        run: |
+          GRADLE_DIR=$(find . -maxdepth 3 -name "settings.gradle.kts" -printf "%h\n" | head -n 1)
+          if [ -z "$GRADLE_DIR" ]; then
+            echo "ERROR: settings.gradle.kts not found in repository!"
+            exit 1
+          fi
+          echo "Building Gradle project in: $GRADLE_DIR"
+          cd "$GRADLE_DIR"
+          gradle assembleDebug --no-daemon
+
+      - name: Rename APK to TSC.apk
+        run: |
+          mkdir -p dist
+          APK_PATH=$(find . -path "*/app/build/outputs/apk/debug/*.apk" | head -n 1)
+          cp "$APK_PATH" dist/TSC.apk
+          ls -lh dist/TSC.apk
+
+      - name: Upload TSC.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TSC-apk
+          path: dist/TSC.apk
+          retention-days: 30
