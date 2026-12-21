@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:id="@+id/tvFontSizeLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="글자 크기: 19sp"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary" />
+
+        <SeekBar
+            android:id="@+id/seekFontSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="18"
+            android:progress="5"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:id="@+id/tvLineSpacingLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="줄간 간격: 1.3배"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary" />
+
+        <SeekBar
+            android:id="@+id/seekLineSpacing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="12"
+            android:progress="3"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="글꼴 (Font Family)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="4dp" />
+
+        <RadioGroup
+            android:id="@+id/rgFontFamily"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbSans"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="기본 고딕체 (Sans-serif)" />
+
+            <RadioButton
+                android:id="@+id/rbSerif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="명조체 (Serif)" />
+
+            <RadioButton
+                android:id="@+id/rbMono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="고정폭 (Monospace)" />
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbBold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="글자 굵게 표시 (Bold)"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/tvFontPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
+            android:background="@drawable/bg_pane"
+            android:text="好啊，我早就迫不及待想看了。\n你发我一下场次吧，我来买票。\n줄간 간격 및 글꼴 미리보기"
+            android:textColor="@color/text_primary" />
+    </LinearLayout>
+</ScrollView>

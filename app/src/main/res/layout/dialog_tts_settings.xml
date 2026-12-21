@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTtsEngineStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="현재 엔진: Google 신경망 TTS"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="말하기 속도"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/spTtsRate"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Google 중국어(간체) 음성 선택 (자동으로 최고 음질 적용)"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/spGoogleVoice"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="10dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_bg"
+            android:layout_marginVertical="8dp" />
+
+        <CheckBox
+            android:id="@+id/cbUseGeminiTts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✨ Gemini AI 원어민 음성 사용 (제미나이 동일 음질)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/gemini_btn" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Google AI Studio 무료 API 키를 입력하면 제미나이와 동일한 AI 원어민 음성으로 읽고 기기에 캐시합니다. 키가 없으면 자동으로 Google 고품질 신경망 TTS가 사용됩니다."
+            android:textSize="11.5sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/etGeminiApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:hint="Gemini API Key (선택 사항, AIza...)"
+            android:textSize="13sp"
+            android:inputType="textVisiblePassword"
+            android:paddingHorizontal="10dp"
+            android:background="@drawable/bg_pane"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gemini 목소리: "
+                android:textSize="13sp"
+                android:textColor="@color/text_primary" />
+
+            <Spinner
+                android:id="@+id/spGeminiVoice"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnTtsPreview"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="🔊 현재 설정으로 중국어 미리 듣기"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

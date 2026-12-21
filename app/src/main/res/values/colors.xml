@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E3A5F</color>
+    <color name="primary_dark">#142844</color>
+    <color name="accent">#2B5B84</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="background">#F1F5F9</color>
+    <color name="pane_header_bg">#E2E8F0</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="divider_bg">#CBD5E1</color>
+    <color name="divider_grip">#64748B</color>
+    <color name="level_l1">#DC2626</color>
+    <color name="level_l2">#D97706</color>
+    <color name="level_l3">#2563EB</color>
+    <color name="level_l4">#16A34A</color>
+    <color name="highlight_word">#DBEAFE</color>
+    <color name="gemini_btn">#1D4ED8</color>
+    <color name="gemini_full_btn">#0F766E</color>
+</resources>

@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:padding="6dp">
+
+    <!-- ==================== PANE 1: Top Part / Level / Controls ==================== -->
+    <LinearLayout
+        android:id="@+id/pane1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.35"
+        android:orientation="vertical"
+        android:background="@drawable/bg_pane"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvPartInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Part 3 · No. 1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary" />
+
+            <TextView
+                android:id="@+id/tvProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1 / 503"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnLevelDown"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="38dp"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="▼"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvLevelBadge"
+                android:layout_width="46dp"
+                android:layout_height="30dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/bg_level_badge"
+                android:gravity="center"
+                android:text="L1"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnLevelUp"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="38dp"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="▲"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvFilterSummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="필터: 전체 Part · 전체 Level"
+                android:textSize="11sp"
+                android:textColor="@color/text_secondary"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:text="🔍"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnFilter"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="필터"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnFont"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="폰트"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnMenu"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="메뉴 ☰"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Drag Handle 1-2 -->
+    <FrameLayout
+        android:id="@+id/divider12"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:clickable="true"
+        android:focusable="true">
+        <View
+            android:layout_width="44dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_drag_bar" />
+    </FrameLayout>
+
+    <!-- ==================== PANE 2: Question + Timer ==================== -->
+    <LinearLayout
+        android:id="@+id/pane2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2.35"
+        android:orientation="vertical"
+        android:background="@drawable/bg_pane"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:id="@+id/questionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="문제"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/btnTimer"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="⏱ 15s"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnMinimizeQuestion"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="0dp"
+                android:text="🔼 접기"
+                android:textSize="11.5sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnCopyQuestion"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="0dp"
+                android:text="📋 복사"
+                android:textSize="11.5sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnTtsQuestion"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:text="🔊 듣기"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/scrollQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <TextView
+                android:id="@+id/tvQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp"
+                android:lineSpacingMultiplier="1.3"
+                android:padding="4dp" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Drag Handle 2-3 -->
+    <FrameLayout
+        android:id="@+id/divider23"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:clickable="true"
+        android:focusable="true">
+        <View
+            android:layout_width="44dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_drag_bar" />
+    </FrameLayout>
+
+    <!-- ==================== PANE 3: Model Answer (Tap to Reveal) ==================== -->
+    <LinearLayout
+        android:id="@+id/pane3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="4.20"
+        android:orientation="vertical"
+        android:background="@drawable/bg_pane"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btnAnswerA"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="0.85"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="5dp" />
+
+            <Button
+                android:id="@+id/btnAnswerB"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="0.85"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="B"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnToggleAnswer"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1.25"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="0dp"
+                android:text="숨기기"
+                android:textSize="13.5sp"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnTtsAnswer"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1.35"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="0dp"
+                android:text="🔊 듣기"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+
+        <!-- Part 7 unified Timer bar (shown only for Part 7 where Pane 2 is hidden) -->
+        <LinearLayout
+            android:id="@+id/part7TimerBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🖼️ Part 7 실전 타이머 (터치: 시작/정지 · 길게: 초기화)"
+                android:textSize="11.5sp"
+                android:textColor="@color/text_secondary"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/btnTimerPart7"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="0dp"
+                android:text="⏱ 1:30"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/answerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/answerScrollWrapper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ScrollView
+                    android:id="@+id/scrollAnswer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:fillViewport="true">
+
+                    <TextView
+                        android:id="@+id/tvAnswer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:lineSpacingMultiplier="1.35"
+                        android:padding="4dp" />
+                </ScrollView>
+
+                <TextView
+                    android:id="@+id/tvPart7BackToImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🖼️ 여기를 터치하면 그림 문제로 돌아갑니다"
+                    android:gravity="center"
+                    android:paddingVertical="8dp"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:background="#EFF6FF"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/part7ImageContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="#FFFFFF"
+                android:padding="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/ivPart7Question"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="TSC 7부분 4컷 그림 문제" />
+
+                <TextView
+                    android:id="@+id/tvPart7ImageHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👆 그림을 터치하면 모범 답안이 보입니다"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent"
+                    android:paddingTop="4dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/answerMask"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:background="#F8FAFC"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👆 터치하여 모범 답안 보기"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="(답안이 보인 후 원하는 구간을 길게 눌러 드래그하면 제미나이 검색 가능)"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Drag Handle 3-4 -->
+    <FrameLayout
+        android:id="@+id/divider34"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:clickable="true"
+        android:focusable="true">
+        <View
+            android:layout_width="44dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_drag_bar" />
+    </FrameLayout>
+
+    <!-- ==================== PANE 4: Gemini Full / Revise & Navigation ==================== -->
+    <LinearLayout
+        android:id="@+id/pane4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2.10"
+        android:orientation="vertical"
+        android:background="@drawable/bg_pane"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <!-- Row 1: Full Answer Gemini + Natural Revise Gemini -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <Button
+                android:id="@+id/btnGeminiFull"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.25"
+                android:minHeight="44dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:backgroundTint="@color/gemini_full_btn"
+                android:textColor="#FFFFFF"
+                android:text="✨ 전체답안 제미나이"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnGeminiRevise"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.85"
+                android:minHeight="44dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:backgroundTint="@color/gemini_btn"
+                android:textColor="#FFFFFF"
+                android:text="✍️ 수정"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Row 2: Prev / Next Navigation -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnPrev"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:minHeight="44dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:text="◀ 이전"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.2"
+                android:minHeight="44dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:backgroundTint="@color/primary"
+                android:textColor="#FFFFFF"
+                android:text="다음 단어 ▶"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

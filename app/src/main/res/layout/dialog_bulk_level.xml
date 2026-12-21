@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="변경할 대상 범위"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgBulkScope"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbScopeFiltered"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="현재 필터된 문항만 변경"
+                android:textSize="14sp"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/rbScopeAll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="전체 단어장 문항 모두 변경"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_bg"
+            android:layout_marginVertical="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="변경할 목표 레벨 선택"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/rgTargetLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbTargetL1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="L1"
+                android:textStyle="bold"
+                android:textColor="@color/level_l1"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/rbTargetL2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="L2"
+                android:textStyle="bold"
+                android:textColor="@color/level_l2" />
+
+            <RadioButton
+                android:id="@+id/rbTargetL3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="L3"
+                android:textStyle="bold"
+                android:textColor="@color/level_l3" />
+
+            <RadioButton
+                android:id="@+id/rbTargetL4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="L4"
+                android:textStyle="bold"
+                android:textColor="@color/level_l4" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvBulkLevelHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="예: 필터에서 L3만 선택한 상태에서 [현재 필터된 문항만 변경 → L1]을 누르면 L3 문항이 한 번에 L1로 바뀝니다."
+            android:textSize="11.5sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+</ScrollView>

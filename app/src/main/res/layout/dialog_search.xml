@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <EditText
+        android:id="@+id/etSearchQuery"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:hint="검색할 중국어 단어 또는 표현 입력"
+        android:textSize="14sp"
+        android:paddingHorizontal="10dp"
+        android:background="@drawable/bg_pane"
+        android:singleLine="true"
+        android:inputType="text" />
+
+    <TextView
+        android:id="@+id/tvSearchCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="검색어를 입력하면 전체 단어장(문제·답안)에서 찾습니다."
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp" />
+
+    <ListView
+        android:id="@+id/lvSearchResults"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:divider="@color/divider_bg"
+        android:dividerHeight="1dp" />
+</LinearLayout>
